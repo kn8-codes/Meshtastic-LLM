@@ -1163,13 +1163,13 @@ class StubSerialInterface:
     def sendText(
         self,
         content: str,
-        dest: Optional[str] = None,
+        destinationId: Optional[str] = None,
         channelIndex: Optional[int] = None,
         replyId: Optional[int] = None,
     ) -> None:
         self.sent_messages.append({
             "content": content,
-            "dest": dest,
+            "destinationId": destinationId,
             "channelIndex": channelIndex,
             "replyId": replyId,
         })
@@ -1193,7 +1193,7 @@ def run_test_mode(bridge: MeshtasticBridge, interface: StubSerialInterface) -> N
             "fromId": "^meshPeer",
             "rxTime": now,
             "decoded": {
-                "portnum": portnums.PORTNUM_TELEMETRY_APP,
+                "portnum": portnums.TELEMETRY_APP,
                 "payload": {
                     "latitude": 35.0,
                     "longitude": -117.0,
@@ -1210,7 +1210,7 @@ def run_test_mode(bridge: MeshtasticBridge, interface: StubSerialInterface) -> N
             "fromId": "^meshPeer",
             "rxTime": now + 1,
             "decoded": {
-                "portnum": portnums.PORTNUM_TEXT_MESSAGE_APP,
+                "portnum": portnums.TEXT_MESSAGE_APP,
                 "payload": {"text": "test message"},
             },
             "channel": {"index": 0, "name": "General"},
